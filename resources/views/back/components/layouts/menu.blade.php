@@ -27,7 +27,7 @@
         @include('back.components.menu.singleItens', ['name' => 'Cartões de Crédito', 'icon' => ' bx bx-credit-card', 'link' => 'banks'])
         
         @include('back.components.menu.divider', ['name' => 'Gestão do Motorista'])
-        @include('back.components.menu.singleItens', ['name' => 'Ganhos', 'icon' => 'bx bx-money-withdraw', 'link' => 'banks'])
+        @include('back.components.menu.singleItens', ['name' => 'Ganhos', 'icon' => 'bx bx-money-withdraw', 'link' => 'profits'])
         @include('back.components.menu.singleItens', ['name' => 'Abastecimentos', 'icon' => 'bx bx-gas-pump', 'link' => 'banks'])
         @include('back.components.menu.singleItens', ['name' => 'Manuteções', 'icon' => 'bx bxs-car-mechanic', 'link' => 'banks'])
 

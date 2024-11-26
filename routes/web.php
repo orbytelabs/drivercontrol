@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BankAccountsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExpensesController;
+use App\Http\Controllers\ProfitsController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
@@ -54,11 +55,24 @@ Route::middleware(['auth'])->group(function () {
         Route::patch('/{id}', [BankAccountsController::class, 'update'])->name('banks.update');
     });
 
-    //Rotas das Despesas
+    //Rotas de Despesas
     Route::prefix('expenses')->group(function(){
 
         //Metodos Get
         Route::get('/', [ExpensesController::class, 'index'])->name('expenses');
+
+        //Metodos Post
+        
+        // Demais Metodos
+
+    });
+
+     //Rotas de Profits
+     Route::prefix('profits')->group(function(){
+
+        //Metodos Get
+        Route::get('/', [ProfitsController::class, 'index'])->name('profits');
+        Route::get('/list', [ProfitsController::class, 'list'])->name('profits.list');
 
         //Metodos Post
         

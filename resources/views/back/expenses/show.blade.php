@@ -18,7 +18,7 @@
             </thead>
             <tbody class="table-border-bottom-0">
               <tr>
-                <td><i class="bx bxl-angular bx-md text-danger me-4"></i> <span>Angular Project</span></td>
+                <td><i class='bx bxs-car text-info me-4' ></i><span>Angular Project</span></td>
                 <td>Albert Cook</td>
                 <td>
                   <ul class="list-unstyled m-0 avatar-group d-flex align-items-center">
