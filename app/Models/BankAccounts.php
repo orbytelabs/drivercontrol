@@ -37,7 +37,6 @@ class BankAccounts extends Model
         'bank_account_name' => 'string',
         'bank_id' => 'integer',
         'user_id' => 'integer',
-        'bank_account_type' => 'integer',
         'bank_account_first_balance' => 'float',
         'is_active' => 'boolean',
     ];

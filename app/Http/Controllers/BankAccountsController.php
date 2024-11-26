@@ -49,7 +49,7 @@ class BankAccountsController extends Controller
     {
         //
         $bank_accounts = BankAccounts::join('banks', 'banks.bank_id', '=', 'bank_accounts.bank_id')->get();
-
+        
         $cards = BankAccountsController::generateCards($bank_accounts);
 
        return $cards;
@@ -106,6 +106,9 @@ class BankAccountsController extends Controller
     }
 
     private static function generateCards($itens){
+
+       
+
         $cards ='<div class="col-lg-4 col-md-6 col-6 mb-6 " data-bs-toggle="modal" data-bs-target="#accountModal">
                     <div class="card h-100 add-item-card" style="transition: box-shadow 0.3s;">
                         <div class="card-body d-flex align-items-center justify-content-center">
@@ -129,8 +132,23 @@ class BankAccountsController extends Controller
                         </div>
                     </div>
                 </div>';
+                
         foreach($itens as $i){
 
+            switch ($i->bank_account_type){
+                case 1:
+                    $i->bank_account_type = 'Conta Corrente';
+                    break;
+                case 2:
+                    $i->bank_account_type = 'Conta Poupança';
+                    break;
+                case 3:
+                    $i->bank_account_type = 'Conta Salário';
+                    break;    
+                case 4:
+                    $i->bank_account_type = 'Conta Investimento';
+                    break;
+            }
           $cards .='<!-- Cartão de Crédito -->
             <div class="col-lg-4 col-md-4 col-12 mb-4">
             <div class="card h-100 border-0 rounded-4 shadow-lg overflow-hidden" style="background: linear-gradient(135deg, '.$i->bank_collor.'); color: white; border-radius: 15px; padding: 20px;">
@@ -197,18 +215,18 @@ class BankAccountsController extends Controller
             <style>
                 /* Esconde o saldo real e exibe os asteriscos por padrão */
                 #toggleBalance_'.$i->bank_account_id.':not(:checked) ~ #accountBalance_'.$i->bank_account_id.' .real-balance {
-                    display: none;
+                    display: inline;
                 }
                 #toggleBalance_'.$i->bank_account_id.':not(:checked) ~ #accountBalance_'.$i->bank_account_id.' .masked-balance {
-                    display: inline;
+                    display: none;
                 }
                 
                 /* Exibe o saldo real e esconde os asteriscos quando o checkbox está marcado */
                 #toggleBalance_'.$i->bank_account_id.':checked ~ #accountBalance_'.$i->bank_account_id.' .real-balance {
-                    display: inline;
+                    display: none;
                 }
                 #toggleBalance_'.$i->bank_account_id.':checked ~ #accountBalance_'.$i->bank_account_id.' .masked-balance {
-                    display: none;
+                    display: inline;
                 }
             </style>';
         }

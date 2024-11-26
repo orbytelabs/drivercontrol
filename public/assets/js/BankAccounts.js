@@ -141,11 +141,19 @@
       })
       .done(function( msg ) {
         toastr.success(msg);
-        $('#accountModalEdit').modal('hide');
+        $('#accountModalReajuste').modal('hide');
           loadCards();
       }).fail(function(error){
         toastr.error(error.responseJSON.message);
       });
     }
+  });
+
+  $(document).ready(function() {
+    $('.modal').on('hidden.bs.modal', function() {
+      console.log('fechar modal')
+      $(this).find('input:text').val('');
+      $(this).find(':input[type="number"]').val('');
+    });
   });
 
