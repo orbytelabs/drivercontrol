@@ -44,11 +44,9 @@
                   <img src="https://via.placeholder.com/50" alt="Banco Selecionado" style="object-fit:contain" class="rounded-circle">
                 </div>
                 <select class="form-select" id="bank_id" name="bank_id" onchange="updateBankImage()" required>
-                  <option value="1" data-img="https://static.bancointer.com.br/blog/images/0234e7aa235244759b77f4f5c444fdbd_inter-logo.jpg">Banco 1</option>
-                  <option value="2" data-img="https://static.bancointer.com.br/blog/images/0234e7aa235244759b77f4f5c444fdbd_inter-logo.jpg">Banco 2</option>
-                  <option value="3" data-img="https://static.bancointer.com.br/blog/images/0234e7aa235244759b77f4f5c444fdbd_inter-logo.jpg">Banco 3</option>
-                  <option value="4" data-img="https://static.bancointer.com.br/blog/images/0234e7aa235244759b77f4f5c444fdbd_inter-logo.jpg">Banco 4</option>
-                  <option value="5" data-img="https://static.bancointer.com.br/blog/images/0234e7aa235244759b77f4f5c444fdbd_inter-logo.jpg">Banco 5</option>
+                  @foreach ($banks as $b)
+                    <option value="{{ $b->bank_id }}" data-image="{{ $b->bank_icon }}">{{ $b->bank_name }}</option>
+                  @endforeach
                 </select>
               </div>
             </div>
@@ -136,11 +134,9 @@
                   <img src="https://via.placeholder.com/50" alt="Banco Selecionado" style="object-fit:contain" class="rounded-circle">
                 </div>
                 <select class="form-select" id="bank_id_edit" name="bank_id" onchange="updateBankImageEdit()" required>
-                  <option value="1" data-img="https://static.bancointer.com.br/blog/images/0234e7aa235244759b77f4f5c444fdbd_inter-logo.jpg">Banco 1</option>
-                  <option value="2" data-img="https://static.bancointer.com.br/blog/images/0234e7aa235244759b77f4f5c444fdbd_inter-logo.jpg">Banco 2</option>
-                  <option value="3" data-img="https://static.bancointer.com.br/blog/images/0234e7aa235244759b77f4f5c444fdbd_inter-logo.jpg">Banco 3</option>
-                  <option value="4" data-img="https://static.bancointer.com.br/blog/images/0234e7aa235244759b77f4f5c444fdbd_inter-logo.jpg">Banco 4</option>
-                  <option value="5" data-img="https://static.bancointer.com.br/blog/images/0234e7aa235244759b77f4f5c444fdbd_inter-logo.jpg">Banco 5</option>
+                  @foreach ($banks as $b)
+                    <option value="{{ $b->bank_id }}" data-image="{{ $b->bank_icon }}">{{ $b->bank_name }}</option>
+                  @endforeach
                 </select>
               </div>
             </div>

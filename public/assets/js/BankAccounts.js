@@ -3,13 +3,13 @@
     var select = document.getElementById('bank_id');
     var selectedOption = select.options[select.selectedIndex];
     var bankImage = document.getElementById('bankImage').querySelector('img');
-    bankImage.src = selectedOption.getAttribute('data-img');
+    bankImage.src = selectedOption.getAttribute('data-image');
   }
   function updateBankImageEdit() {
     var select = document.getElementById('bank_id_edit');
     var selectedOption = select.options[select.selectedIndex];
     var bankImage = document.getElementById('bankImageEdit').querySelector('img');
-    bankImage.src = selectedOption.getAttribute('data-img');
+    bankImage.src = selectedOption.getAttribute('data-image');
   }
 
   //carrega cards
@@ -77,7 +77,6 @@
     .done(function( account ) {
       // toastr.success('Conta removida com sucesso!');
       // loadCards();
-      console.log(account)
 
       $('#bank_account_name_edit').val(account.bank_account_name)
       $('#bankAccountID').val(account.bank_account_id)
@@ -118,8 +117,6 @@
     .done(function( account ) {
       // toastr.success('Conta removida com sucesso!');
       // loadCards();
-      console.log(account)
-
       $('#bank_account_name_reajuste').html(account.bank_account_name)
       $('#bankAccountIDR').val(account.bank_account_id)
       $('#bank_account_balance').html('Saldo atual: R$ ' + account.balance)
@@ -151,9 +148,26 @@
 
   $(document).ready(function() {
     $('.modal').on('hidden.bs.modal', function() {
-      console.log('fechar modal')
       $(this).find('input:text').val('');
       $(this).find(':input[type="number"]').val('');
     });
   });
+
+  // $(document).ready(function() {
+  //   function formatOption(option) {
+  //     if (!option.id) {
+  //       return option.text; // Retorna apenas o texto para o placeholder.
+  //     }
+  //     const image = $(option.element).data('image'); // Obtém o atributo data-image.
+  //     return $(
+  //       `<span><img src="${image}" style="width: 30px; height: 30px; margin-right: 10px;">${option.text}</span>`
+  //     );
+  //   }
+  
+  //   $('#mySelect').select2({
+  //     templateResult: formatOption,
+  //     templateSelection: formatOption,
+  //     minimumResultsForSearch: -1 // Remove o campo de busca.
+  //   });
+  // });
 

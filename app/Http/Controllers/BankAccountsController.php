@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BankAccounts;
+use App\Models\Banks;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -14,8 +15,9 @@ class BankAccountsController extends Controller
     public function index()
     {
 
+        $banks = Banks::all();
 
-        return view('back.banks.show');
+        return view('back.banks.show',compact('banks'));
 
     }
 
@@ -132,7 +134,7 @@ class BankAccountsController extends Controller
                         </div>
                     </div>
                 </div>';
-                
+
         foreach($itens as $i){
 
             switch ($i->bank_account_type){
