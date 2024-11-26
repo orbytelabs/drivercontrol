@@ -105,3 +105,47 @@
       toastr.error(error.responseJSON.message);
     });
   });
+
+  //Carrega infromações das contas para reajustar o saldo
+  function getBankAccountR(id){
+    $.ajax({
+      method: "get",
+      url: "/banks/"+ id,
+      headers: {
+          'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+       }
+    })
+    .done(function( account ) {
+      // toastr.success('Conta removida com sucesso!');
+      // loadCards();
+      console.log(account)
+
+      $('#bank_account_name_reajuste').html(account.bank_account_name)
+      $('#bankAccountIDR').val(account.bank_account_id)
+      $('#bank_account_balance').html('Saldo atual: R$ ' + account.balance)
+      $('#BankLogo').attr('src', account.bank_icon)
+      $('#accountModalReajuste').modal('show');
+
+    });
+  }
+
+  //Salva reajuste
+  $("#formEditSaldo").on("submit", function(event) {
+    event.preventDefault();
+    
+    if($("#type2").prop("checked")){
+      $.ajax({
+        method: "patch",
+        url: "/banks/"+ $('#bankAccountIDR').val(),
+        data: $( this ).serialize()
+      })
+      .done(function( msg ) {
+        toastr.success(msg);
+        $('#accountModalEdit').modal('hide');
+          loadCards();
+      }).fail(function(error){
+        toastr.error(error.responseJSON.message);
+      });
+    }
+  });
+

@@ -15,7 +15,7 @@ class BankAccountsController extends Controller
     {
 
 
-        return view('back.banks.listAccounts');
+        return view('back.banks.show');
 
     }
 
@@ -26,6 +26,7 @@ class BankAccountsController extends Controller
     {
         $bank_account = $request->all();
 
+        $bank_account['is_active'] = 1;
         $bank_account['user_id'] = Auth::user()->user_id;
 
         BankAccounts::create($bank_account);
@@ -39,7 +40,9 @@ class BankAccountsController extends Controller
      */
     public function show(string $id)
     {
-        return BankAccounts::find($id);
+        $account = BankAccounts::join('banks', 'banks.bank_id', '=', 'bank_accounts.bank_id')->where('bank_account_id', $id)->first();
+        $account['balance'] = number_format(BankAccountsController::getBalance($id),2,',','.');
+        return  $account;
     }
 
     public function showAll()
@@ -89,6 +92,19 @@ class BankAccountsController extends Controller
         return true;
     }
 
+    private static function getBalance($account, $period = null){
+        //Pega saldo inicial
+        $saldoInicial = BankAccounts::find($account)->bank_account_first_balance;
+
+
+        //Busca lançamentos realizados na conta no periodo
+
+        //realiza o calculo do total
+        $saldoFinal = $saldoInicial;
+
+        return $saldoFinal;
+    }
+
     private static function generateCards($itens){
         $cards ='<div class="col-lg-4 col-md-6 col-6 mb-6 " data-bs-toggle="modal" data-bs-target="#accountModal">
                     <div class="card h-100 add-item-card" style="transition: box-shadow 0.3s;">
@@ -99,9 +115,23 @@ class BankAccountsController extends Controller
                         </div>
                     </div>
                 </div>';
+
+        //adicionar aqui a verificação se o usuário ja tem a conta aberta        
+        $cards .='<div class="col-md-6 col-xxl-4">
+                    <div class="card ">
+                        <div class="card-body">
+                            <div class="bg-label-primary rounded-3 text-center mb-4 pt-6">
+                                <img class="img-fluid" src="../assets/img/illustrations/conta.webp" alt="Card girl image" style="width: 40%;">
+                            </div>
+                            <div class="col-12 text-center">
+                                <a href="javascript:void(0);" class="btn btn-primary w-100 d-grid">Abrir conta automatica</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>';
         foreach($itens as $i){
 
-          $cards = $cards.'<!-- Cartão de Crédito -->
+          $cards .='<!-- Cartão de Crédito -->
             <div class="col-lg-4 col-md-4 col-12 mb-4">
             <div class="card h-100 border-0 rounded-4 shadow-lg overflow-hidden" style="background: linear-gradient(135deg, '.$i->bank_collor.'); color: white; border-radius: 15px; padding: 20px;">
                 <div class="card-body p-0 d-flex flex-column position-relative">
@@ -126,7 +156,7 @@ class BankAccountsController extends Controller
                                 <i class="bx bx-dots-vertical-rounded text-white fs-4"></i>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="cardOptions">
-                                <li><a class="dropdown-item" href="javascript:void(0);">Reajustar Saldo</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);"onclick="getBankAccountR('.$i->bank_account_id.')">Reajustar Saldo</a></li>
                                 <li><a class="dropdown-item" href="javascript:void(0);" onclick="getBankAccount('.$i->bank_account_id.')">Editar conta</a></li>
                                 <li><a class="dropdown-item" href="javascript:void(0);" onclick="removeBankAccount('.$i->bank_account_id.')">Remover conta</a></li>
                             </ul>
@@ -142,7 +172,7 @@ class BankAccountsController extends Controller
                                 <i class="bx bx-show" style="font-size: 1.5rem;"></i>
                             </label>
                             <span id="accountBalance_'.$i->bank_account_id.'" class="fw-bold">
-                                <span class="real-balance">R$ 12.345,67</span>
+                                <span class="real-balance">R$  '.number_format(BankAccountsController::getBalance($i->bank_account_id),2,',','.').'</span>
                                 <span class="masked-balance">R$ **********</span>
                             </span>
                         </div>

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('bank_account_name')->nullable();
             $table->integer('bank_account_type');
             $table->float('bank_account_first_balance');
-            $table->boolean('is_active');
+            $table->boolean('is_active')->default(1);
             $table->timestamps();
             $table->softDeletes();
             

@@ -9,7 +9,7 @@
           <table class="table table-striped " id="tabela1">
             <thead>
               <tr>
-                <th>Project</th>
+                <th>Descrição</th>
                 <th>Client</th>
                 <th>Users</th>
                 <th>Status</th>
@@ -148,11 +148,14 @@
 <script src="https://cdn.datatables.net/v/bs5/jszip-3.10.1/dt-2.1.8/b-3.2.0/b-html5-3.2.0/b-print-3.2.0/date-1.5.4/r-3.0.3/datatables.min.js"></script>
     <script>
         let table = new DataTable('#tabela1', {
-    layout: {
+          layout: {
         topStart: {
-            buttons: ['pdf']
+            buttons: ['csv', 'excel', 'pdf', 'spacer', 'copy', 'print']
         }
-    }
+    },
+    // ajax: 'scripts/server_processing.php',
+    // processing: true,
+    // serverSide: true
 });
     </script>
 @endpush

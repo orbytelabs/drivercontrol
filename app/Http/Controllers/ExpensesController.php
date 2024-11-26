@@ -11,7 +11,7 @@ class ExpensesController extends Controller
      */
     public function index()
     {
-        return view('back.expenses.listExpenses');
+        return view('back.expenses.show');
     }
 
     /**
